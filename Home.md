@@ -4,13 +4,11 @@ NINJA uses a popular git workflow that's often just called "git flow". Go read t
 Driessen](http://nvie.com/posts/a-successful-git-branching-model/)
 that describes it. 
 
-In what follows, first we'll give concise-ish examples of the flow for normal
-development, making a release, and making a "hotfix". A summary of the
-principles and rationale follows the examples. 
+Here are examples of the flow for normal development, making a release, and making a "hotfix". 
 
 ## **Normal development**
 
-Generally, for any changes you make to our code, you will make on a
+You will usually make on a
 *feature* branch, off of `develop`. So first you create your branch:
 
 ```bash
@@ -46,7 +44,7 @@ commit, you can work directly on the `develop` branch.
 
 ### Big features: keeping up to date with `develop`
 
-If your work on a feature is taking a long time (days, weeks...), and
+If your work on a feature is taking a long time, and
 if the `develop` trunk is accumulating changes you want, you might
 want to periodically merge them in:
 
@@ -103,7 +101,7 @@ release branch.
 ```bash 
    $ cd ninja
    $ git checkout -b hotfix-2.3 -master                 
-     # bump version number to 3.2.3; also dates, copyrights
+     # bump version number to 2.3; also dates, copyrights
    $ git commit -a -m "Version number bumped to 2.3"
 ```
 
@@ -147,7 +145,7 @@ We make a *release branch* off `develop` when we're making a release.
 A release branch:
  * comes from `develop`
  * is named `release-<version>`, such as `release-2.2`
- * first commit on the hotfix branch consists of bumping version/date/copyright
+ * first commit on the branch consists of bumping version/date/copyright
  * is merged to `master` when you're done, and that new commit gets
    tagged as a release
  * is then merged back to `develop` too
